@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DemandeAdministrative;
 use App\Models\Etudiant;
 use App\Models\Evaluation;
+use App\Models\HistoriqueAction;
 use App\Models\Note;
 use App\Models\Notification;
 use App\Models\Publication;
@@ -241,6 +242,8 @@ class EtudiantController extends Controller
                 'motif'         => trim((string) $request->input('motif')),
                 'statut'        => ReclamationNote::STATUT_EN_ATTENTE,
             ]);
+            // Log the action in the audit trail
+            HistoriqueAction::log(Auth::id(), "Dépôt d'une réclamation");
         } catch (\Throwable $e) {
             Log::error($e->getMessage());
             return back()->withErrors(['general' => 'Impossible d\'enregistrer la réclamation. Réessayez plus tard.'])->withInput();
