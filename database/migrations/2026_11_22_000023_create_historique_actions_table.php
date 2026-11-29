@@ -20,5 +20,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('historique_actions');
+
+        Schema::table('historique_actions', function (Blueprint $table) {
+            $table->dropForeign(['user_id']);
+        });
     }
 };
